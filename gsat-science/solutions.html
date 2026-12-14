@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>獨立答案詳解｜學測自然科模擬試卷 56 題完整解析別冊</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="solutions">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" style="background:linear-gradient(135deg,#d97706,#ea580c)">詳解別冊</span>
+        <span>學測自然科模擬試卷・完整答案詳解</span>
+      </a>
+      <nav class="nav-links" aria-label="主要導覽">
+        <a class="nav-link" href="index.html">歷年分析與課綱總覽</a>
+        <a class="nav-link" href="student.html">學生版模擬考</a>
+        <a class="nav-link" href="teacher.html">教師版（答案＋課綱）</a>
+        <a class="nav-link is-active" href="solutions.html">獨立答案詳解</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero hero-compact" style="background:linear-gradient(135deg, #0f172a 0%, #92400e 58%, #1e3a8a 100%)">
+    <div class="container">
+      <span class="hero-eyebrow">獨立答案詳解別冊・逐題推導・選項剖析・非選評分原則</span>
+      <h1 id="exam-page-title">學測自然科全真模擬試卷・完整 56 題答案詳解</h1>
+      <p class="hero-desc" id="exam-page-subtitle">
+        獨立出版之詳解別冊：收錄全卷 56 題標準答案、關鍵推導步驟、48 題選擇題 (A)～(E) 逐項正誤說明、8 題非選擇題之滿分範例與大考中心風格分項評分原則（4／2／0 分），並逐題提醒高頻迷思陷阱。
+      </p>
+      <div class="exam-switcher-bar no-print" id="exam-switcher-bar" aria-label="切換模擬考回次"></div>
+      <div class="hero-actions no-print" style="margin-top:16px">
+        <button type="button" class="btn btn-light btn-sm" onclick="window.print()">列印詳解別冊</button>
+        <a class="btn btn-outline-light btn-sm" href="teacher.html">對照教師版命題細目表</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Optional Student Score Self-Checker -->
+    <section class="score-panel no-print">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px">
+        <div>
+          <strong style="font-size:1.05rem; color:var(--primary)">🧮 考後自動對答案與計分工具（選用）</strong>
+          <p style="margin:4px 0 0; font-size:0.88rem; color:var(--text-muted)">
+            若您剛才於本機瀏覽器完成「學生版模擬考」，可點擊右側按鈕匯入作答紀錄：系統將依大考中心官方多選扣分公式（答錯 k 個選項得 (5-2k)/5 題分）精準批改 96 分選擇題，並讓您對照評分原則自評 32 分非選擇題！
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-import-score">匯入學生版作答並試算得分</button>
+      </div>
+      <div id="score-summary-wrap"></div>
+    </section>
+
+    <!-- Filters -->
+    <div class="card no-print" style="margin-bottom:22px; padding:16px 20px">
+      <div class="filter-bar" style="margin-bottom:10px">
+        <div class="pill-group">
+          <button type="button" class="pill is-active" data-s-subj="all">全部 56 題</button>
+          <button type="button" class="pill" data-s-subj="physics">物理</button>
+          <button type="button" class="pill" data-s-subj="chemistry">化學</button>
+          <button type="button" class="pill" data-s-subj="biology">生物</button>
+          <button type="button" class="pill" data-s-subj="earth">地球科學</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-expand-stems">展開全部原題幹</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-collapse-stems">收合原題幹</button>
+        </div>
+      </div>
+      <div class="pill-group">
+        <button type="button" class="pill is-active" style="padding:5px 12px; font-size:0.82rem" data-s-type="all">全部題型</button>
+        <button type="button" class="pill" style="padding:5px 12px; font-size:0.82rem" data-s-type="part2">第貳部分混合題（37～56）</button>
+        <button type="button" class="pill" style="padding:5px 12px; font-size:0.82rem" data-s-type="nonchoice">僅看 8 題非選與評分原則</button>
+        <button type="button" class="pill" style="padding:5px 12px; font-size:0.82rem" data-s-type="wrong">只看需訂正題（匯入作答後）</button>
+      </div>
+    </div>
+
+    <div id="solutions-body"></div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <strong>獨立答案詳解手冊</strong>｜全卷 56 題逐題推導、選項剖析與分項評分原則。
+    </div>
+  </footer>
+
+  <script src="data/exam-catalog.js"></script>
+  <script src="data/exam-figures.js"></script>
+  <script src="data/exam-figures-extra.js"></script>
+  <script src="data/exam-questions.js"></script>
+  <script src="data/exam2-questions.js"></script>
+  <script src="data/exam3-questions.js"></script>
+  <script src="data/exam4-questions.js"></script>
+  <script src="data/exam-teacher-meta.js"></script>
+  <script src="data/exam2-teacher-meta.js"></script>
+  <script src="data/exam3-teacher-meta.js"></script>
+  <script src="data/exam4-teacher-meta.js"></script>
+  <script src="data/exam-solutions.js"></script>
+  <script src="data/exam2-solutions.js"></script>
+  <script src="data/exam3-solutions.js"></script>
+  <script src="data/exam4-solutions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

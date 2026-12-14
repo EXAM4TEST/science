@@ -1,102 +1,62 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>教師版｜學測自然科模擬試卷（答案・出題觀念・108課綱對應）</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教師版｜111～113 年會考自然科電學詳解與常見錯誤</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="teacher">
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="index.html">
-        <span class="brand-badge" style="background:linear-gradient(135deg,#0d9488,#0284c7)">教師版</span>
-        <span>學測自然科模擬試卷・命題標註本</span>
+        <span class="brand-badge">教師版</span>
+        <span>111～113 年會考電學備課解析</span>
       </a>
       <nav class="nav-links" aria-label="主要導覽">
-        <a class="nav-link" href="index.html">歷年分析與課綱總覽</a>
-        <a class="nav-link" href="student.html">學生版模擬考</a>
-        <a class="nav-link is-active" href="teacher.html">教師版（答案＋課綱）</a>
-        <a class="nav-link" href="solutions.html">獨立答案詳解</a>
+        <a class="nav-link" href="index.html">首頁（觀念表）</a>
+        <a class="nav-link" href="student.html">學生版</a>
+        <a class="nav-link is-active-teacher" href="teacher.html">教師版（答案＋詳解＋迷思）</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero hero-compact" style="background:linear-gradient(135deg, #0f172a 0%, #115e59 60%, #1e3a8a 100%)">
-    <div class="container">
-      <span class="hero-eyebrow">教師專用版・題號附答案・出題觀念・108課綱學習內容對應</span>
-      <h1>學測自然科全真模擬試卷（教師命題標註版）</h1>
-      <p class="hero-desc">
-        每題題號旁明確標示參考答案、核心出題觀念、教育部 108 課綱學習內容條目代碼（Vc 與探究表現 po/pe/pa/pc）、認知層次、預估通過率及 108～115 歷屆學測對應趨勢。
-      </p>
-      <div class="hero-actions no-print" style="margin-top:16px">
-        <button type="button" class="btn btn-light btn-sm" onclick="window.print()">列印教師用卷</button>
-        <a class="btn btn-outline-light btn-sm" href="solutions.html">開啟獨立完整答案詳解 →</a>
-      </div>
-    </div>
-  </section>
-
   <main class="container">
-    <!-- Collapsible 56-Question Blueprint & Quick Answer Table -->
-    <section class="section">
-      <details class="card" open>
-        <summary style="cursor:pointer; font-size:1.15rem; font-weight:800; color:var(--primary)">
-          📋 全卷 56 題命題雙向細目表與快速答案總覽（點此收合／展開）
-        </summary>
-        <p style="margin:8px 0 14px; font-size:0.9rem; color:var(--text-muted)">
-          全卷總分 128 分（第壹部分選擇題 72 分＋第貳部分混合題 56 分，含 8 題非選 32 分）；點選題號可直接跳轉至該題完整題幹與標註。
+    <section class="hero">
+      <div class="hero-card">
+        <span class="hero-eyebrow is-teacher">TEACHER MODE・教學與講解專用</span>
+        <h1>教師版：正確答案、逐步詳解與常見錯誤</h1>
+        <p class="hero-desc">
+          本頁面彙整 6 題之官方正確答案、四步驟推理詳解、各誘答選項背後的學生常見錯誤（迷思概念）與課堂教學提醒，可搭配列印功能直接作為課堂講解講義。
         </p>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>題號</th>
-                <th>學科</th>
-                <th>參考答案</th>
-                <th>108 課綱代碼</th>
-                <th>核心出題觀念</th>
-                <th>認知層次（預估通過率）</th>
-              </tr>
-            </thead>
-            <tbody id="blueprint-tbody"></tbody>
-          </table>
-        </div>
-      </details>
+      </div>
     </section>
 
-    <!-- Filter Controls -->
-    <div class="card no-print" style="margin-bottom:22px; padding:16px 20px">
-      <div class="filter-bar" style="margin-bottom:10px">
-        <div class="pill-group">
-          <button type="button" class="pill is-active" data-t-subj="all">全部學科（56）</button>
-          <button type="button" class="pill" data-t-subj="physics">物理</button>
-          <button type="button" class="pill" data-t-subj="chemistry">化學</button>
-          <button type="button" class="pill" data-t-subj="biology">生物</button>
-          <button type="button" class="pill" data-t-subj="earth">地球科學</button>
-          <button type="button" class="pill" data-t-subj="cross">跨科／探究與實作</button>
-        </div>
-        <input type="search" id="teacher-search" class="search-input" placeholder="搜尋題號、觀念或課綱代碼（如 PKd）" />
+    <div class="toolbar" aria-label="教師版篩選與檢視控制">
+      <div class="filter-group" id="year-filters">
+        <button type="button" class="filter-btn is-active" data-year="all">全部 6 題</button>
+        <button type="button" class="filter-btn" data-year="111">111 年</button>
+        <button type="button" class="filter-btn" data-year="112">112 年</button>
+        <button type="button" class="filter-btn" data-year="113">113 年</button>
       </div>
-      <div class="pill-group">
-        <button type="button" class="pill is-active" style="padding:5px 12px; font-size:0.82rem" data-t-part="all">全部題型</button>
-        <button type="button" class="pill" style="padding:5px 12px; font-size:0.82rem" data-t-part="part1">僅第壹部分（1～36）</button>
-        <button type="button" class="pill" style="padding:5px 12px; font-size:0.82rem" data-t-part="part2">僅第貳部分混合題（37～56）</button>
-        <button type="button" class="pill" style="padding:5px 12px; font-size:0.82rem" data-t-part="nonchoice">僅非選擇題（8 題）</button>
+      <div class="action-group">
+        <button type="button" class="filter-btn" id="expand-all-btn">全部展開解析</button>
+        <button type="button" class="filter-btn" id="collapse-all-btn">全部收合解析</button>
+        <button type="button" class="filter-btn" id="print-btn">列印講義</button>
       </div>
     </div>
 
-    <div id="teacher-exam-body"></div>
+    <section class="question-list" id="question-container" aria-label="教師版試題與解析列表"></section>
   </main>
 
-  <footer class="site-footer no-print">
+  <footer class="footer">
     <div class="container">
-      <strong>教師版模擬試卷</strong>｜完整對照 108 課綱學習內容與 108～115 歷屆命題邏輯；逐題詳解請見 <a href="solutions.html" style="color:#93c5fd">獨立答案詳解手冊</a>。
+      教師版｜含正確答案、詳細解析與學生常見錯誤分析｜111～113 年國中教育會考自然科
     </div>
   </footer>
 
-  <script src="data/exam-figures.js"></script>
-  <script src="data/exam-questions.js"></script>
-  <script src="data/exam-teacher-meta.js"></script>
+  <script src="data/questions-common.js"></script>
+  <script src="data/teacher-notes.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

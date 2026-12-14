@@ -1,94 +1,60 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>學生版｜學測自然考科全真模擬試卷（110 分鐘・無答案）</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>學生版｜111～113 年會考自然科電學練習（題目＋提示）</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="student">
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="index.html">
         <span class="brand-badge">學生版</span>
-        <span>學測自然科全真模擬試卷</span>
+        <span>111～113 年會考自然科電學練習</span>
       </a>
       <nav class="nav-links" aria-label="主要導覽">
-        <a class="nav-link" href="index.html">歷年分析與課綱總覽</a>
-        <a class="nav-link is-active" href="student.html">學生版模擬考</a>
-        <a class="nav-link" href="teacher.html">教師版（答案＋課綱）</a>
-        <a class="nav-link" href="solutions.html">獨立答案詳解</a>
+        <a class="nav-link" href="index.html">首頁（觀念表）</a>
+        <a class="nav-link is-active-student" href="student.html">學生版（題目＋提示）</a>
+        <a class="nav-link" href="teacher.html">教師版</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero hero-compact">
-    <div class="container">
-      <span class="hero-eyebrow">學生專用版・嚴格無答案・全真學測規格</span>
-      <h1>學科能力測驗「自然考科」全真模擬試卷（學生版）</h1>
-      <p class="hero-desc">
-        考試時間 110 分鐘｜滿分 128 分｜全卷共 56 題（第壹部分選擇題 36 題 72 分＋第貳部分混合與非選擇題 20 題 56 分）。本頁面嚴格不載入任何答案或解析，請專注計時作答。
-      </p>
-    </div>
-  </section>
-
-  <!-- Sticky Exam Control Bar -->
-  <div class="exam-toolbar no-print">
-    <div class="container exam-toolbar-inner">
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
-        <div class="timer-box" id="timer-box" aria-live="polite">
-          <span style="font-size:0.8rem; opacity:0.85">剩餘時間</span>
-          <span class="timer-display" id="timer-display">110:00</span>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" id="btn-timer-toggle">開始計時</button>
-        <button type="button" class="btn btn-outline btn-sm" id="btn-timer-reset">重設</button>
-      </div>
-
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
-        <span class="progress-pill" id="progress-text">已作答 0 / 56 題</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">列印實體考卷</button>
-        <button type="button" class="btn btn-danger-outline btn-sm" id="btn-clear-answers">清空作答</button>
-      </div>
-    </div>
-  </div>
-
   <main class="container">
-    <div class="card" style="margin-bottom:22px">
-      <h2 style="margin:0 0 10px; font-size:1.1rem; color:var(--primary)">作答注意事項與參考常數</h2>
-      <ul id="exam-instructions" style="margin:0; padding-left:20px; font-size:0.92rem; color:var(--text-muted)"></ul>
-    </div>
-
-    <div class="exam-layout">
-      <div id="student-exam-body"></div>
-
-      <aside class="answer-sheet-aside no-print" aria-label="題號快速導覽答題卡">
-        <h3>56 題作答進度卡</h3>
-        <div class="q-nav-grid" id="q-nav-grid"></div>
-        <div style="font-size:0.78rem; color:var(--text-light); line-height:1.55; margin-bottom:12px">
-          <div><span style="display:inline-block; width:10px; height:10px; background:#dbeafe; border:1px solid #60a5fa; border-radius:2px; margin-right:5px"></span>藍色：已填寫作答</div>
-          <div><span style="display:inline-block; width:8px; height:8px; background:#f59e0b; border-radius:50%; margin-right:6px"></span>橘點：已標記待複查</div>
-        </div>
-        <a class="btn btn-outline btn-sm" style="width:100%" href="solutions.html">考完後前往答案詳解 →</a>
-      </aside>
-    </div>
-
-    <div class="notice-box notice-success no-print" style="margin-top:28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px">
-      <div>
-        <strong>完成作答了嗎？</strong>本學生版頁面不提供答案；確認作答完畢後，可前往「獨立答案詳解」一鍵匯入本機作答紀錄核對解答並依學測多選扣分公式試算得分。
+    <section class="hero">
+      <div class="hero-card">
+        <span class="hero-eyebrow">STUDENT MODE・思考練習專用</span>
+        <h1>學生版：電學精選 6 題（題目＋分段提示）</h1>
+        <p class="hero-desc">
+          請先自行閱讀題目並嘗試推理作答（點選選項僅供標記自己的想法）。若卡關時，可依序點開「提示 1：觀念方向」與「提示 2：關鍵線索」。本頁面<strong>不提供任何解答</strong>，完成後可與老師討論或前往教師版核對詳解。
+        </p>
       </div>
-      <a class="btn btn-primary" href="solutions.html">前往獨立答案詳解對答案 →</a>
+    </section>
+
+    <div class="toolbar" aria-label="題目篩選與進度">
+      <div class="filter-group" id="year-filters">
+        <button type="button" class="filter-btn is-active" data-year="all">全部 6 題</button>
+        <button type="button" class="filter-btn" data-year="111">111 年</button>
+        <button type="button" class="filter-btn" data-year="112">112 年</button>
+        <button type="button" class="filter-btn" data-year="113">113 年</button>
+      </div>
+      <div class="action-group">
+        <span class="status-pill" id="student-progress">已標記作答：0 / 6 題</span>
+        <button type="button" class="filter-btn" id="clear-choices-btn">清除作答標記</button>
+      </div>
     </div>
+
+    <section class="question-list" id="question-container" aria-label="學生版試題列表"></section>
   </main>
 
-  <footer class="site-footer no-print">
+  <footer class="footer">
     <div class="container">
-      <strong>學生版全真模擬試卷</strong>｜本頁僅載入純題目資料，不含任何答案與解析。
+      學生版頁面不含任何標準答案｜所有題目與數據均標註 111～113 年國中教育會考出處
     </div>
   </footer>
 
-  <!-- 嚴格僅載入圖表與題目，絕不載入 exam-teacher-meta.js 或 exam-solutions.js -->
-  <script src="data/exam-figures.js"></script>
-  <script src="data/exam-questions.js"></script>
+  <script src="data/questions-common.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
