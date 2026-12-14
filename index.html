@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>108～115 年大學學測自然科歷年分析與全真模擬考平台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">學測自然</span>
+        <span>108～115 學測自然科分析與模擬考</span>
+      </a>
+      <nav class="nav-links" aria-label="主要導覽">
+        <a class="nav-link is-active" href="index.html">歷年分析與課綱總覽</a>
+        <a class="nav-link" href="student.html">學生版模擬考</a>
+        <a class="nav-link" href="teacher.html">教師版（答案＋課綱）</a>
+        <a class="nav-link" href="solutions.html">獨立答案詳解</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-eyebrow">108～115 學年度・大考中心歷屆試題趨勢 × 108 課綱學習內容精準對應</span>
+      <h1>大學學測自然考科歷年命題分析與仿真模擬平台</h1>
+      <p class="hero-desc">
+        完整彙整 108 至 115 學年度共 8 屆學測自然科試題結構、官方五標數據、物理／化學／生物／地球科學出題觀念比重，並精準連結教育部 108 課綱學習內容代碼與探究實作指標；依據歷屆命題邏輯編製符合 110 分鐘／128 分正式規格之模擬試卷（學生版、教師版與獨立答案詳解三版本）。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value">108～115 學年</div>
+          <div class="kpi-label">橫跨 99 課綱末 3 屆與 108 課綱前 5 屆（共 8 屆）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">1 : 1 : 1 : 1</div>
+          <div class="kpi-label">物／化／生／地四科均權（各約 25%），探究跨科占 25%+</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">110 分鐘／128 分</div>
+          <div class="kpi-label">56 題仿真模擬卷（選擇 72 分＋混合／非選 56 分）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">3 大分眾版本</div>
+          <div class="kpi-label">學生無答案卷・教師課綱標註卷・獨立詳解別冊</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-light" href="student.html">進入學生版模擬考（計時無答案）→</a>
+        <a class="btn btn-teal" href="teacher.html">檢視教師版（答案＋108課綱）</a>
+        <a class="btn btn-outline-light" href="solutions.html">開啟獨立答案詳解手冊</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Section 1: 108~115 Official Past Exam Hub -->
+    <section class="section" id="past-exams">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="section-num">1</span>108～115 年學測自然科試題總覽與官方下載專區</h2>
+          <p class="section-sub">整理近 8 屆正式題數、官方五標級分、當屆命題亮點與大考中心（CEEC）原始 PDF 下載入口。</p>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://www.ceec.edu.tw/xmfile?xsmsid=0J052424752724817005" target="_blank" rel="noopener noreferrer">
+          前往大考中心歷年試題專區 ↗
+        </a>
+      </div>
+
+      <div class="notice-box notice-warn">
+        <strong>官方檔案下載說明：</strong>因本機網路權限保護限制，系統未自動下載大考中心外部 PDF 檔案至本機硬碟。下方已完整整理 108～115 學年度歷屆規格、真實官方五標與考點分析，請點擊各年度卡片的「官方下載 ↗」直接前往 <a href="https://www.ceec.edu.tw/xmfile?xsmsid=0J052424752724817005" target="_blank" rel="noopener noreferrer">大考中心一般試題專區</a>（選擇對應年度與「自然」考科），即可一次取得試題本、答題卷、選擇題答案與非選擇題評分原則。
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-group" role="tablist" aria-label="依課綱篩選年度">
+          <button type="button" class="pill is-active" data-year-filter="all">全部 8 屆（108～115）</button>
+          <button type="button" class="pill" data-year-filter="108">108 課綱新制（111～115）</button>
+          <button type="button" class="pill" data-year-filter="99">99 課綱微調（108～110）</button>
+        </div>
+      </div>
+
+      <div class="years-grid" id="years-grid"></div>
+    </section>
+
+    <!-- Section 2: Subject & Concept Weight Analytics -->
+    <section class="section" id="analytics">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="section-num">2</span>物理、化學、生物、地科出題觀念比重分析</h2>
+          <p class="section-sub">對照 99 與 108 課綱卷面結構、8 年五標級分走勢，並深入拆解各科單元與探究實作之出題權重。</p>
+        </div>
+      </div>
+
+      <div class="charts-two-col">
+        <div class="card chart-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px">
+            <h3 style="margin:0">四科配分與題型結構比較</h3>
+            <div class="pill-group">
+              <button type="button" class="pill is-active" style="padding:4px 11px; font-size:0.8rem" data-era-chart="newEra">111～115 新課綱</button>
+              <button type="button" class="pill" style="padding:4px 11px; font-size:0.8rem" data-era-chart="oldEra">108～110 舊課綱</button>
+            </div>
+          </div>
+          <p class="chart-sub" id="era-summary"></p>
+          <div class="svg-chart-wrap" id="era-svg-wrap"></div>
+        </div>
+
+        <div class="card chart-card">
+          <h3>108～115 學年度自然科五標級分趨勢</h3>
+          <p class="chart-sub">大考中心官方公布五標（頂標 88%、前標 75%、均標 50%、後標 25%、底標 12% 百分位數）。</p>
+          <div class="svg-chart-wrap" id="standards-svg-wrap"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar" style="margin-bottom:14px">
+          <div>
+            <h3 style="margin:0 0 2px; font-size:1.15rem">各科出題觀念單元比重（108～115 綜合權重）</h3>
+            <span style="font-size:0.86rem; color:var(--text-muted)">點選下方學科切換，檢視各核心觀念占比、歷屆必考頻率與代表試題情境。</span>
+          </div>
+          <div class="pill-group" role="tablist">
+            <button type="button" class="pill is-active" data-subject-tab="physics">物理科</button>
+            <button type="button" class="pill" data-subject-tab="chemistry">化學科</button>
+            <button type="button" class="pill" data-subject-tab="biology">生物科</button>
+            <button type="button" class="pill" data-subject-tab="earth">地球科學</button>
+            <button type="button" class="pill" data-subject-tab="inquiry">探究與實作</button>
+          </div>
+        </div>
+        <div id="subject-weight-detail"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: 108 Curriculum Frequency Ranking & High-Potential Hotspots -->
+    <section class="section" id="frequency-ranking">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="section-num">3</span>108 課綱深度分析：歷年出題頻率總排行榜與易命題熱點</h2>
+          <p class="section-sub">統計 108～115 學年度（特別著重 111～115 新課綱 5 屆）已考與極易命題之 24 大核心主題，依出題頻率與下屆熱度完整排序。</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="filter-bar" style="margin-bottom:14px">
+          <div class="pill-group">
+            <button type="button" class="pill is-active" data-rank-subj="all">全科總排行（24）</button>
+            <button type="button" class="pill" data-rank-subj="inquiry">探究與實作</button>
+            <button type="button" class="pill" data-rank-subj="physics">物理</button>
+            <button type="button" class="pill" data-rank-subj="chemistry">化學</button>
+            <button type="button" class="pill" data-rank-subj="biology">生物</button>
+            <button type="button" class="pill" data-rank-subj="earth">地球科學</button>
+          </div>
+          <div class="pill-group">
+            <button type="button" class="pill is-active" style="padding:5px 12px; font-size:0.82rem" data-rank-sort="freq">依歷年出題頻率排序</button>
+            <button type="button" class="pill" style="padding:5px 12px; font-size:0.82rem" data-rank-sort="heat">依下屆易命題熱度排序</button>
+            <button type="button" class="pill" style="padding:5px 12px; font-size:0.82rem" data-rank-sort="tierS">僅看 S 級年年必考</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="border:none; box-shadow:none">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:7%">排行</th>
+                <th style="width:12%">分級／熱度</th>
+                <th style="width:24%">108 課綱核心主題與對應代碼</th>
+                <th style="width:15%">出題頻率統計</th>
+                <th style="width:30%">歷屆已考情境 × 下屆易命題切角</th>
+                <th style="width:12%">模擬考對應</th>
+              </tr>
+            </thead>
+            <tbody id="ranking-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 12px; font-size:1.15rem; color:var(--primary)">🔥 下屆極易命題：108 課綱六大跨科新興熱點雷達</h3>
+      <div class="hotspots-grid" id="hotspots-grid"></div>
+    </section>
+
+    <!-- Section 4: 108 Curriculum Links -->
+    <section class="section" id="curriculum">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="section-num">4</span>各科重點觀點 × 108 課綱學習內容對應總表</h2>
+          <p class="section-sub">以教育部《十二年國教自然科學領域課程綱要》正式條目代碼（Vc／探究 po・pe・pa・pc）串聯歷年命題邏輯與本次模擬試題。</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-group">
+          <button type="button" class="pill is-active" data-curr-filter="all">全部學科</button>
+          <button type="button" class="pill" data-curr-filter="physics">物理（P）</button>
+          <button type="button" class="pill" data-curr-filter="chemistry">化學（C）</button>
+          <button type="button" class="pill" data-curr-filter="biology">生物（B）</button>
+          <button type="button" class="pill" data-curr-filter="earth">地球科學（E）</button>
+          <button type="button" class="pill" data-curr-filter="inquiry">探究與實作</button>
+        </div>
+        <input type="search" id="curriculum-search" class="search-input" placeholder="搜尋課綱代碼或觀念（如 PKd、支序、聖嬰）" aria-label="搜尋課綱條目" />
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:18%">學科與 108 課綱代碼</th>
+              <th style="width:28%">核心重點觀念與課綱學習內容</th>
+              <th style="width:24%">108～115 歷年實戰出題邏輯</th>
+              <th style="width:16%">跨科連結點</th>
+              <th style="width:14%">模擬考對應題號</th>
+            </tr>
+          </thead>
+          <tbody id="curriculum-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Mock Exam 3 Editions -->
+    <section class="section" id="mock-editions">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="section-num">5</span>全真模擬試卷三版本入口（110 分鐘／56 題／128 分）</h2>
+          <p class="section-sub">完全依據 111～115 學測配分結構與時事素養趨勢命製，包含 10 張原創向量圖表、5 大跨科混合題組與 8 題手寫非選擇題。</p>
+        </div>
+      </div>
+
+      <div class="edition-grid">
+        <article class="edition-card is-student">
+          <div>
+            <span class="edition-tag">版本一・學生專用</span>
+            <h3>學生版模擬試卷（嚴格無答案）</h3>
+            <ul>
+              <li>獨立載入純題本檔案，網頁原始碼完全不含標準答案與解析</li>
+              <li>內建 110 分鐘學測倒數計時器、56 題快速答題卡與複查標記</li>
+              <li>支援自動暫存作答紀錄與 A4 乾淨試卷列印排版</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="student.html">開始學生版模擬測驗 →</a>
+        </article>
+
+        <article class="edition-card is-teacher">
+          <div>
+            <span class="edition-tag">版本二・教師專用</span>
+            <h3>教師版（答案＋觀念＋108 課綱）</h3>
+            <ul>
+              <li>附完整 56 題命題雙向細目表（學科、答案、課綱、認知層次、預估通過率）</li>
+              <li>每題題號旁直接標明參考答案、出題核心觀念與 108 課綱正式代碼</li>
+              <li>支援依學科／跨科／課綱關鍵字篩選，便於備課、抽題與列印講義</li>
+            </ul>
+          </div>
+          <a class="btn btn-teal" href="teacher.html">進入教師版命題標註卷 →</a>
+        </article>
+
+        <article class="edition-card is-solution">
+          <div>
+            <span class="edition-tag">版本三・獨立詳解別冊</span>
+            <h3>額外獨立・完整答案詳解手冊</h3>
+            <ul>
+              <li>56 題逐題深度推導，48 題選擇題附 (A)～(E) 逐選項正誤剖析</li>
+              <li>8 題非選擇題附滿分參考解答＋大考中心風格分項評分原則（4/2/0 分）</li>
+              <li>可選擇匯入學生版作答紀錄，依學測多選題公式試算 128 分原始總分</li>
+            </ul>
+          </div>
+          <a class="btn btn-outline" style="border-color:#d97706; color:#b45309" href="solutions.html">開啟獨立答案詳解手冊 →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>108～115 年大學學測自然科分析與全真模擬平台</strong>｜依據大考中心歷屆公開資訊與教育部 108 課綱自然科學領域課程綱要整理製作。
+    </div>
+  </footer>
+
+  <script src="data/historical-analysis.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
