@@ -25,10 +25,11 @@
   <section class="hero hero-compact" style="background:linear-gradient(135deg, #0f172a 0%, #115e59 60%, #1e3a8a 100%)">
     <div class="container">
       <span class="hero-eyebrow">教師專用版・題號附答案・出題觀念・108課綱學習內容對應</span>
-      <h1>學測自然科全真模擬試卷（教師命題標註版）</h1>
-      <p class="hero-desc">
+      <h1 id="exam-page-title">學測自然科全真模擬試卷（教師命題標註版）</h1>
+      <p class="hero-desc" id="exam-page-subtitle">
         每題題號旁明確標示參考答案、核心出題觀念、教育部 108 課綱學習內容條目代碼（Vc 與探究表現 po/pe/pa/pc）、認知層次、預估通過率及 108～115 歷屆學測對應趨勢。
       </p>
+      <div class="exam-switcher-bar no-print" id="exam-switcher-bar" aria-label="切換模擬考回次"></div>
       <div class="hero-actions no-print" style="margin-top:16px">
         <button type="button" class="btn btn-light btn-sm" onclick="window.print()">列印教師用卷</button>
         <a class="btn btn-outline-light btn-sm" href="solutions.html">開啟獨立完整答案詳解 →</a>
@@ -94,9 +95,17 @@
     </div>
   </footer>
 
+  <script src="data/exam-catalog.js"></script>
   <script src="data/exam-figures.js"></script>
+  <script src="data/exam-figures-extra.js"></script>
   <script src="data/exam-questions.js"></script>
+  <script src="data/exam2-questions.js"></script>
+  <script src="data/exam3-questions.js"></script>
+  <script src="data/exam4-questions.js"></script>
   <script src="data/exam-teacher-meta.js"></script>
+  <script src="data/exam2-teacher-meta.js"></script>
+  <script src="data/exam3-teacher-meta.js"></script>
+  <script src="data/exam4-teacher-meta.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

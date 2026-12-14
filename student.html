@@ -25,10 +25,11 @@
   <section class="hero hero-compact">
     <div class="container">
       <span class="hero-eyebrow">學生專用版・嚴格無答案・全真學測規格</span>
-      <h1>學科能力測驗「自然考科」全真模擬試卷（學生版）</h1>
-      <p class="hero-desc">
+      <h1 id="exam-page-title">學科能力測驗「自然考科」全真模擬試卷（學生版）</h1>
+      <p class="hero-desc" id="exam-page-subtitle">
         考試時間 110 分鐘｜滿分 128 分｜全卷共 56 題（第壹部分選擇題 36 題 72 分＋第貳部分混合與非選擇題 20 題 56 分）。本頁面嚴格不載入任何答案或解析，請專注計時作答。
       </p>
+      <div class="exam-switcher-bar no-print" id="exam-switcher-bar" aria-label="切換模擬考回次"></div>
     </div>
   </section>
 
@@ -86,9 +87,14 @@
     </div>
   </footer>
 
-  <!-- 嚴格僅載入圖表與題目，絕不載入 exam-teacher-meta.js 或 exam-solutions.js -->
+  <!-- 嚴格僅載入目錄、圖表與純題本，絕不載入任何教師標註或詳解資料檔 -->
+  <script src="data/exam-catalog.js"></script>
   <script src="data/exam-figures.js"></script>
+  <script src="data/exam-figures-extra.js"></script>
   <script src="data/exam-questions.js"></script>
+  <script src="data/exam2-questions.js"></script>
+  <script src="data/exam3-questions.js"></script>
+  <script src="data/exam4-questions.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -730,6 +730,95 @@ a:hover {
   text-decoration: none;
 }
 
+/* ===== Multi-Exam Switcher & Home 4-Set Cards ===== */
+.exam-switcher-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.exam-switch-pill {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #e2e8f0;
+  transition: all 0.16s;
+}
+.exam-switch-pill:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  text-decoration: none;
+}
+.exam-switch-pill.is-active {
+  background: #ffffff;
+  color: var(--primary);
+  border-color: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+}
+.exam-switch-pill strong {
+  font-size: 0.96rem;
+  line-height: 1.2;
+}
+.exam-switch-pill span {
+  font-size: 0.76rem;
+  opacity: 0.85;
+}
+
+.exam-sets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 16px;
+}
+
+.exam-set-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary-mid);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.exam-set-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.exam-set-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.06rem;
+  color: var(--primary);
+}
+.exam-set-specs {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--che);
+  margin-bottom: 8px;
+}
+.exam-set-groups {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.exam-set-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
 /* ===== Three-Edition Entry Cards ===== */
 .edition-grid {
   display: grid;

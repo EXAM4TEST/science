@@ -2,11 +2,69 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "gsat_science_mock_student_v1";
-  const FLAG_KEY = "gsat_science_mock_flags_v1";
-  const SELF_NONCHOICE_KEY = "gsat_science_mock_self_nc_v1";
+  // 自動將第 1 回（傳統全域變數）掛載至統一多回次架構 window.EXAM_BANK
+  window.EXAM_BANK = window.EXAM_BANK || {};
+  window.EXAM_BANK["1"] = window.EXAM_BANK["1"] || {};
+  if (window.EXAM_QUESTIONS && !window.EXAM_BANK["1"].questions) {
+    window.EXAM_BANK["1"].questions = window.EXAM_QUESTIONS;
+  }
+  if (window.EXAM_TEACHER_META && !window.EXAM_BANK["1"].teacherMeta) {
+    window.EXAM_BANK["1"].teacherMeta = window.EXAM_TEACHER_META;
+  }
+  if (window.EXAM_SOLUTIONS && !window.EXAM_BANK["1"].solutions) {
+    window.EXAM_BANK["1"].solutions = window.EXAM_SOLUTIONS;
+  }
+
+  function getActiveExamId() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("exam") || "1";
+    return window.EXAM_BANK[id] && window.EXAM_BANK[id].questions ? id : "1";
+  }
+
+  const activeExamId = getActiveExamId();
+  const STORAGE_KEY = `gsat_science_mock_student_v1_e${activeExamId}`;
+  const FLAG_KEY = `gsat_science_mock_flags_v1_e${activeExamId}`;
+  const SELF_NONCHOICE_KEY = `gsat_science_mock_self_nc_v1_e${activeExamId}`;
 
   const page = document.body.dataset.page || "home";
+
+  // 切換回次條（共用於學生版、教師版、獨立詳解頁）
+  function renderExamSwitcher(currentPageFile) {
+    const bar = document.getElementById("exam-switcher-bar");
+    const catalog = window.EXAM_CATALOG || [];
+    if (!bar || !catalog.length) return;
+
+    bar.innerHTML = catalog
+      .map((item) => {
+        const isCur = item.id === activeExamId;
+        const hasData = !!(window.EXAM_BANK[item.id] && window.EXAM_BANK[item.id].questions);
+        return `
+          <a class="exam-switch-pill ${isCur ? "is-active" : ""}" href="${currentPageFile}?exam=${item.id}" ${!hasData ? 'style="opacity:0.55;pointer-events:none"' : ""}>
+            <strong>${escapeHtml(item.shortLabel)}</strong>
+            <span>${escapeHtml(item.styleTag)}</span>
+          </a>
+        `;
+      })
+      .join("");
+
+    // 同步頁首與頁面內跳轉連結帶上 ?exam=X
+    document.querySelectorAll('a[href="student.html"], a[href="teacher.html"], a[href="solutions.html"]').forEach((a) => {
+      const baseHref = a.getAttribute("href");
+      a.setAttribute("href", `${baseHref}?exam=${activeExamId}`);
+    });
+  }
+
+  function updateExamHeroHeader(exam, suffixText) {
+    const titleEl = document.getElementById("exam-page-title");
+    const subEl = document.getElementById("exam-page-subtitle");
+    const cat = (window.EXAM_CATALOG || []).find((c) => c.id === activeExamId);
+    if (titleEl && cat) {
+      titleEl.textContent = `${cat.title}（${suffixText}）`;
+    }
+    if (subEl && cat) {
+      subEl.textContent = `${cat.specs}｜${cat.difficultyBadge}｜題組涵蓋：${cat.groupsSummary}`;
+    }
+  }
 
   function escapeHtml(str) {
     return String(str || "")
@@ -16,10 +74,11 @@
       .replace(/"/g, "&quot;");
   }
 
-  function getAllQuestionsFlat() {
-    if (!window.EXAM_QUESTIONS) return [];
-    const list = [...window.EXAM_QUESTIONS.part1];
-    window.EXAM_QUESTIONS.part2Groups.forEach((g) => {
+  function getAllQuestionsFlat(examObj) {
+    const target = examObj || (window.EXAM_BANK[activeExamId] && window.EXAM_BANK[activeExamId].questions);
+    if (!target) return [];
+    const list = [...target.part1];
+    target.part2Groups.forEach((g) => {
       g.questions.forEach((q) => list.push(q));
     });
     return list;
@@ -516,14 +575,41 @@
       });
     }
     renderCurriculumTable();
+
+    // 6. Render 4 Mock Exam Set Cards on Home Page
+    const setsGrid = document.getElementById("home-exam-sets");
+    if (setsGrid && Array.isArray(window.EXAM_CATALOG)) {
+      setsGrid.innerHTML = window.EXAM_CATALOG.map(
+        (c) => `
+        <article class="exam-set-card">
+          <div>
+            <div class="exam-set-head">
+              <span class="badge badge-physics">${escapeHtml(c.shortLabel)}</span>
+              <span class="badge badge-slate">${escapeHtml(c.styleTag)}</span>
+            </div>
+            <h3>${escapeHtml(c.title)}</h3>
+            <div class="exam-set-specs">${escapeHtml(c.specs)}｜${escapeHtml(c.difficultyBadge)}</div>
+            <p class="exam-set-groups"><strong>五大混合題組：</strong>${escapeHtml(c.groupsSummary)}</p>
+          </div>
+          <div class="exam-set-actions">
+            <a class="btn btn-primary btn-sm" href="student.html?exam=${c.id}">學生版（無答案）</a>
+            <a class="btn btn-teal btn-sm" href="teacher.html?exam=${c.id}">教師版（課綱）</a>
+            <a class="btn btn-outline btn-sm" href="solutions.html?exam=${c.id}">完整詳解</a>
+          </div>
+        </article>
+      `
+      ).join("");
+    }
   }
 
   // =========================================================================
   // PAGE 2: STUDENT EDITION (student.html) — STRICTLY ZERO ANSWERS!
   // =========================================================================
   function initStudentPage() {
-    const exam = window.EXAM_QUESTIONS;
+    renderExamSwitcher("student.html");
+    const exam = window.EXAM_BANK[activeExamId] && window.EXAM_BANK[activeExamId].questions;
     if (!exam) return;
+    updateExamHeroHeader(exam, "學生版・嚴格無答案");
 
     let answers = {};
     let flags = {};
@@ -551,7 +637,7 @@
 
     // Render questions
     const examBody = document.getElementById("student-exam-body");
-    const allQs = getAllQuestionsFlat();
+    const allQs = getAllQuestionsFlat(exam);
 
     function buildQuestionCard(q) {
       const typeLabel =
@@ -791,11 +877,14 @@
   // PAGE 3: TEACHER EDITION (teacher.html)
   // =========================================================================
   function initTeacherPage() {
-    const exam = window.EXAM_QUESTIONS;
-    const metaMap = window.EXAM_TEACHER_META;
+    renderExamSwitcher("teacher.html");
+    const bankItem = window.EXAM_BANK[activeExamId];
+    const exam = bankItem && bankItem.questions;
+    const metaMap = bankItem && bankItem.teacherMeta;
     if (!exam || !metaMap) return;
+    updateExamHeroHeader(exam, "教師版・答案與 108 課綱標註");
 
-    const allQs = getAllQuestionsFlat();
+    const allQs = getAllQuestionsFlat(exam);
 
     // 1. Render Quick Reference Table (56 Questions Blueprint)
     const blueprintBody = document.getElementById("blueprint-tbody");
@@ -886,7 +975,7 @@
               <span class="badge ${subjectBadgeClass(m.subject)}">${escapeHtml(m.subjectName)}</span>
               <span class="q-type-tag">${typeLabel}</span>
             </div>
-            <a class="btn btn-outline btn-sm no-print" href="solutions.html#q-${q.num}">查看詳解 →</a>
+            <a class="btn btn-outline btn-sm no-print" href="solutions.html?exam=${activeExamId}#q-${q.num}">查看詳解 →</a>
           </div>
           <p class="q-stem">${escapeHtml(q.stem)}</p>
           ${renderTableHtml(q.table)}
@@ -966,12 +1055,15 @@
   // PAGE 4: STANDALONE SOLUTIONS HANDBOOK (solutions.html)
   // =========================================================================
   function initSolutionsPage() {
-    const exam = window.EXAM_QUESTIONS;
-    const metaMap = window.EXAM_TEACHER_META;
-    const solMap = window.EXAM_SOLUTIONS;
+    renderExamSwitcher("solutions.html");
+    const bankItem = window.EXAM_BANK[activeExamId];
+    const exam = bankItem && bankItem.questions;
+    const metaMap = bankItem && bankItem.teacherMeta;
+    const solMap = bankItem && bankItem.solutions;
     if (!exam || !metaMap || !solMap) return;
+    updateExamHeroHeader(exam, "獨立完整 56 題答案詳解");
 
-    const allQs = getAllQuestionsFlat();
+    const allQs = getAllQuestionsFlat(exam);
     const groupById = {};
     exam.part2Groups.forEach((g) => (groupById[g.groupId] = g));
 

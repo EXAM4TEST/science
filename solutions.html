@@ -25,10 +25,11 @@
   <section class="hero hero-compact" style="background:linear-gradient(135deg, #0f172a 0%, #92400e 58%, #1e3a8a 100%)">
     <div class="container">
       <span class="hero-eyebrow">獨立答案詳解別冊・逐題推導・選項剖析・非選評分原則</span>
-      <h1>學測自然科全真模擬試卷・完整 56 題答案詳解</h1>
-      <p class="hero-desc">
+      <h1 id="exam-page-title">學測自然科全真模擬試卷・完整 56 題答案詳解</h1>
+      <p class="hero-desc" id="exam-page-subtitle">
         獨立出版之詳解別冊：收錄全卷 56 題標準答案、關鍵推導步驟、48 題選擇題 (A)～(E) 逐項正誤說明、8 題非選擇題之滿分範例與大考中心風格分項評分原則（4／2／0 分），並逐題提醒高頻迷思陷阱。
       </p>
+      <div class="exam-switcher-bar no-print" id="exam-switcher-bar" aria-label="切換模擬考回次"></div>
       <div class="hero-actions no-print" style="margin-top:16px">
         <button type="button" class="btn btn-light btn-sm" onclick="window.print()">列印詳解別冊</button>
         <a class="btn btn-outline-light btn-sm" href="teacher.html">對照教師版命題細目表</a>
@@ -83,10 +84,21 @@
     </div>
   </footer>
 
+  <script src="data/exam-catalog.js"></script>
   <script src="data/exam-figures.js"></script>
+  <script src="data/exam-figures-extra.js"></script>
   <script src="data/exam-questions.js"></script>
+  <script src="data/exam2-questions.js"></script>
+  <script src="data/exam3-questions.js"></script>
+  <script src="data/exam4-questions.js"></script>
   <script src="data/exam-teacher-meta.js"></script>
+  <script src="data/exam2-teacher-meta.js"></script>
+  <script src="data/exam3-teacher-meta.js"></script>
+  <script src="data/exam4-teacher-meta.js"></script>
   <script src="data/exam-solutions.js"></script>
+  <script src="data/exam2-solutions.js"></script>
+  <script src="data/exam3-solutions.js"></script>
+  <script src="data/exam4-solutions.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
