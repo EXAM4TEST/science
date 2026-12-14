@@ -541,5 +541,202 @@ Object.assign(window.EXAM_FIGURES, {
       </svg>
       <figcaption>圖 E4-G5：(甲) 河口食物鏈微塑膠生物放大趨勢；(乙) 不同溫度下 PETase 酵素降解 PET 相對速率</figcaption>
     </figure>
+  `,
+
+  // ==================== 第 5 回圖表（fig-e5-g1 ~ fig-e5-g5，2025–2026 最新科學時事） ====================
+  "fig-e5-g1": `
+    <figure class="exam-figure">
+      <svg viewBox="0 0 530 235" role="img" aria-label="2026諾貝爾物理獎南極冰立方微中子天文台與契忍可夫輻射示意圖">
+        <rect x="0" y="0" width="530" height="235" fill="#ffffff" rx="8"/>
+        <!-- Ice surface & depth layers -->
+        <rect x="25" y="45" width="315" height="170" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" rx="4"/>
+        <rect x="25" y="112" width="315" height="82" fill="#bae6fd" fill-opacity="0.7" stroke="#0369a1" stroke-dasharray="4 3"/>
+        <line x1="25" y1="45" x2="340" y2="45" stroke="#0f172a" stroke-width="2.2"/>
+        <text x="182" y="34" font-size="11.5" fill="#0f172a" text-anchor="middle" font-weight="700">南極冰原表面（冰立方天文台實驗室）</text>
+        <!-- Depth labels -->
+        <g font-size="9.5" fill="#0369a1" font-weight="700">
+          <text x="32" y="60">0 m</text>
+          <text x="32" y="124">1450 m</text>
+          <text x="32" y="190">2450 m</text>
+        </g>
+        <!-- Sensor strings -->
+        <g stroke="#334155" stroke-width="1.2">
+          <line x1="110" y1="45" x2="110" y2="194"/><line x1="160" y1="45" x2="160" y2="194"/>
+          <line x1="210" y1="45" x2="210" y2="194"/><line x1="260" y1="45" x2="260" y2="194"/>
+          <line x1="310" y1="45" x2="310" y2="194"/>
+        </g>
+        <!-- Optical modules dots -->
+        <g fill="#0f172a">
+          <circle cx="110" cy="128" r="3"/><circle cx="110" cy="154" r="3"/><circle cx="110" cy="180" r="3"/>
+          <circle cx="160" cy="128" r="3"/><circle cx="160" cy="154" r="3"/><circle cx="160" cy="180" r="3"/>
+          <circle cx="210" cy="128" r="3"/><circle cx="210" cy="154" r="3"/><circle cx="210" cy="180" r="3"/>
+          <circle cx="260" cy="128" r="3"/><circle cx="260" cy="154" r="3"/><circle cx="260" cy="180" r="3"/>
+          <circle cx="310" cy="128" r="3"/><circle cx="310" cy="154" r="3"/><circle cx="310" cy="180" r="3"/>
+        </g>
+        <!-- Incoming neutrino from below/through Earth & Cherenkov blue cone -->
+        <line x1="100" y1="224" x2="175" y2="165" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5 3"/>
+        <circle cx="175" cy="165" r="5" fill="#dc2626"/>
+        <polygon points="175,165 270,115 245,170" fill="#2563eb" fill-opacity="0.28" stroke="#2563eb" stroke-width="1.8"/>
+        <line x1="175" y1="165" x2="275" y2="138" stroke="#1d4ed8" stroke-width="2.6"/>
+        <text x="108" y="210" font-size="9.5" fill="#b91c1c" font-weight="700">穿透地球之高能微中子</text>
+        <text x="228" y="106" font-size="10" fill="#1d4ed8" font-weight="700">藍光契忍可夫輻射 (420 nm)</text>
+        <!-- Right info box -->
+        <rect x="352" y="45" width="165" height="170" fill="#f8fafc" stroke="#cbd5e1" rx="6"/>
+        <text x="434" y="68" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="800">核心物理參數</text>
+        <g font-size="10" fill="#334155">
+          <text x="362" y="92">• 感測器：逾 5000 顆</text>
+          <text x="362" y="114">• 冰層體積：1 km³</text>
+          <text x="362" y="136">• 冰折射率：n = 1.31</text>
+          <text x="362" y="158">• 藍光波長：420 nm</text>
+          <text x="362" y="180">• 微中子：不帶電、</text>
+          <text x="370" y="196">直線指源不受磁偏折</text>
+        </g>
+      </svg>
+      <figcaption>圖 E5-G1：2026 年諾貝爾物理獎南極「冰立方」微中子天文台深層冰中偵測契忍可夫輻射示意圖</figcaption>
+    </figure>
+  `,
+
+  "fig-e5-g2": `
+    <figure class="exam-figure">
+      <svg viewBox="0 0 510 240" role="img" aria-label="2026諾貝爾化學獎硤合自催化反應對映體過量值非線性放大曲線圖">
+        <rect x="0" y="0" width="510" height="240" fill="#ffffff" rx="8"/>
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="65" y1="35" x2="395" y2="35"/><line x1="65" y1="75" x2="395" y2="75"/>
+          <line x1="65" y1="115" x2="395" y2="115"/><line x1="65" y1="155" x2="395" y2="155"/>
+          <line x1="147.5" y1="35" x2="147.5" y2="195"/><line x1="230" y1="35" x2="230" y2="195"/>
+          <line x1="312.5" y1="35" x2="312.5" y2="195"/><line x1="395" y1="35" x2="395" y2="195"/>
+        </g>
+        <line x1="65" y1="195" x2="405" y2="195" stroke="#0f172a" stroke-width="2"/>
+        <line x1="65" y1="195" x2="65" y2="20" stroke="#0f172a" stroke-width="2"/>
+        <text x="18" y="115" font-size="11" fill="#0f172a" transform="rotate(-90 18 115)" text-anchor="middle" font-weight="600">對映體過量值 ee (%)</text>
+        <text x="230" y="230" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">自催化反應循環次數（輪）</text>
+        <g font-size="10.5" fill="#475569" text-anchor="end">
+          <text x="58" y="39">100</text><text x="58" y="79">75</text><text x="58" y="119">50</text><text x="58" y="159">25</text><text x="58" y="198">0</text>
+        </g>
+        <g font-size="10.5" fill="#475569" text-anchor="middle">
+          <text x="65" y="211">0 (初始)</text><text x="147.5" y="211">第 1 輪</text><text x="230" y="211">第 2 輪</text><text x="312.5" y="211">第 3 輪</text><text x="395" y="211">第 4 輪</text>
+        </g>
+        <!-- Control (no autocatalysis): flat 0.5% -->
+        <polyline points="65,194 147.5,194 230,194 312.5,194 395,194" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-dasharray="5 3"/>
+        <!-- Soai autocatalysis: 0.5 (194) -> 12 (176) -> 68 (86) -> 98 (38) -> 99.9 (35) -->
+        <polyline points="65,194 147.5,176 230,86 312.5,38 395,35" fill="none" stroke="#0d9488" stroke-width="3.4"/>
+        <g fill="#0d9488">
+          <circle cx="65" cy="194" r="3.5"/><circle cx="147.5" cy="176" r="4"/><circle cx="230" cy="86" r="4"/><circle cx="312.5" cy="38" r="4"/><circle cx="395" cy="35" r="4"/>
+        </g>
+        <g font-size="10" fill="#0f766e" font-weight="700">
+          <text x="72" y="186">0.5%</text><text x="154" y="172">12%</text><text x="238" y="88">68%</text><text x="305" y="30">98%</text><text x="380" y="28">99.9%</text>
+        </g>
+        <rect x="408" y="54" width="96" height="68" fill="#f8fafc" stroke="#cbd5e1" rx="6"/>
+        <line x1="415" y1="74" x2="436" y2="74" stroke="#0d9488" stroke-width="3.2"/><text x="441" y="78" font-size="10" fill="#0f172a" font-weight="700">自催化反應</text>
+        <line x1="415" y1="100" x2="436" y2="100" stroke="#94a3b8" stroke-width="2.6" stroke-dasharray="5 3"/><text x="441" y="104" font-size="10" fill="#0f172a">無自催化組</text>
+      </svg>
+      <figcaption>圖 E5-G2：2026 年諾貝爾化學獎「硤合自催化反應」將 0.5% 微小鏡像不對稱放大至 99.9% 純手性曲線</figcaption>
+    </figure>
+  `,
+
+  "fig-e5-g3": `
+    <figure class="exam-figure">
+      <svg viewBox="0 0 530 240" role="img" aria-label="2026諾貝爾生醫獎光遺傳學ChR2藍光刺激神經元膜電位變化圖">
+        <rect x="0" y="0" width="530" height="240" fill="#ffffff" rx="8"/>
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="65" y1="40" x2="375" y2="40"/><line x1="65" y1="90" x2="375" y2="90"/>
+          <line x1="65" y1="140" x2="375" y2="140"/><line x1="65" y1="190" x2="375" y2="190"/>
+        </g>
+        <!-- Light pulse 10~20 ms shaded bar (x=142.5 to 220) -->
+        <rect x="142.5" y="28" width="77.5" height="162" fill="#dbeafe" fill-opacity="0.65"/>
+        <text x="181" y="24" font-size="10" fill="#1d4ed8" text-anchor="middle" font-weight="700">10 ms 光脈衝刺激</text>
+        <line x1="65" y1="190" x2="385" y2="190" stroke="#0f172a" stroke-width="2"/>
+        <line x1="65" y1="190" x2="65" y2="25" stroke="#0f172a" stroke-width="2"/>
+        <text x="18" y="112" font-size="11.5" fill="#0f172a" transform="rotate(-90 18 112)" text-anchor="middle" font-weight="600">神經元膜電位 (mV)</text>
+        <text x="220" y="226" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">時間 (ms)</text>
+        <g font-size="10.5" fill="#475569" text-anchor="end">
+          <text x="58" y="44">+30</text><text x="58" y="94">-20</text><text x="58" y="144">-55(閾值)</text><text x="58" y="176">-70(靜止)</text>
+        </g>
+        <g font-size="10.5" fill="#475569" text-anchor="middle">
+          <text x="65" y="206">0</text><text x="142.5" y="206">10</text><text x="220" y="206">20</text><text x="297.5" y="206">30</text><text x="375" y="206">40</text>
+        </g>
+        <!-- Threshold dashed -->
+        <line x1="65" y1="140" x2="375" y2="140" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.3"/>
+        <!-- ChR2 + Blue light (470 nm): -70 (y=172) -> +30 (y=40) spike -> repolarize -70 -->
+        <polyline points="65,172 142.5,172 162,140 178,40 198,182 225,172 375,172" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+        <!-- ChR2 + Red light (630 nm): flat -70 -->
+        <polyline points="65,174 375,174" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 3"/>
+        <!-- Unmodified control + Blue light: flat -70 -->
+        <polyline points="65,170 375,170" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="2 3"/>
+        <rect x="386" y="42" width="136" height="98" fill="#f8fafc" stroke="#cbd5e1" rx="6"/>
+        <g font-size="10" fill="#0f172a">
+          <line x1="394" y1="62" x2="414" y2="62" stroke="#2563eb" stroke-width="3.2"/><text x="419" y="66" font-weight="700">ChR2＋藍光 470 nm</text>
+          <line x1="394" y1="90" x2="414" y2="90" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5 3"/><text x="419" y="94">ChR2＋紅光 630 nm</text>
+          <line x1="394" y1="118" x2="414" y2="118" stroke="#64748b" stroke-width="2" stroke-dasharray="2 3"/><text x="419" y="122">未轉殖＋藍光 470 nm</text>
+        </g>
+      </svg>
+      <figcaption>圖 E5-G3：2026 年諾貝爾生醫獎「光遺傳學」ChR2 轉殖神經元於不同波長脈衝光照下之膜電位紀錄</figcaption>
+    </figure>
+  `,
+
+  "fig-e5-g4": `
+    <figure class="exam-figure">
+      <svg viewBox="0 0 520 235" role="img" aria-label="鈣鈦礦矽串聯太陽能電池雙層光譜吸收分工示意圖">
+        <rect x="0" y="0" width="520" height="235" fill="#ffffff" rx="8"/>
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="65" y1="45" x2="475" y2="45"/><line x1="65" y1="95" x2="475" y2="95"/><line x1="65" y1="145" x2="475" y2="145"/>
+        </g>
+        <!-- Shaded absorption bands: Perovskite 350~730 nm (x=88..288), Silicon 730~1107 nm (x=288..455) -->
+        <rect x="88" y="48" width="200" height="147" fill="#dbeafe" fill-opacity="0.65"/>
+        <rect x="288" y="88" width="167" height="107" fill="#fef3c7" fill-opacity="0.72"/>
+        <line x1="65" y1="195" x2="485" y2="195" stroke="#0f172a" stroke-width="2"/>
+        <line x1="65" y1="195" x2="65" y2="25" stroke="#0f172a" stroke-width="2"/>
+        <text x="18" y="112" font-size="11.5" fill="#0f172a" transform="rotate(-90 18 112)" text-anchor="middle" font-weight="600">太陽輻射相對強度</text>
+        <text x="275" y="226" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">太陽光波長 λ (nm)</text>
+        <g font-size="10.5" fill="#475569" text-anchor="middle">
+          <text x="88" y="210">350</text><text x="188" y="210">540</text><text x="288" y="210">730</text><text x="388" y="210">920</text><text x="455" y="210">1107</text>
+        </g>
+        <!-- Solar spectrum envelope -->
+        <path d="M 75 195 Q 125 32, 188 45 Q 260 66, 288 88 Q 360 122, 455 162 L 480 175" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+        <line x1="288" y1="35" x2="288" y2="195" stroke="#dc2626" stroke-dasharray="5 3" stroke-width="1.8"/>
+        <text x="188" y="108" font-size="11" fill="#1d4ed8" text-anchor="middle" font-weight="800">頂層：鈣鈦礦</text>
+        <text x="188" y="124" font-size="10" fill="#1e3a8a" text-anchor="middle">能隙 1.70 eV (λ ≤ 730 nm)</text>
+        <text x="372" y="146" font-size="11" fill="#b45309" text-anchor="middle" font-weight="800">底層：矽晶</text>
+        <text x="372" y="162" font-size="10" fill="#92400e" text-anchor="middle">能隙 1.12 eV (730～1107 nm)</text>
+        <text x="385" y="50" font-size="10.5" fill="#0f766e" font-weight="800">串聯轉換效率達 34%</text>
+      </svg>
+      <figcaption>圖 E5-G4：鈣鈦礦－矽雙層串聯太陽能電池分工吸收短波與長波太陽光譜示意圖</figcaption>
+    </figure>
+  `,
+
+  "fig-e5-g5": `
+    <figure class="exam-figure">
+      <svg viewBox="0 0 530 245" role="img" aria-label="2000至2100年全球升溫高排放路徑與1.5度有限過衝碳移除路徑圖">
+        <rect x="0" y="0" width="530" height="245" fill="#ffffff" rx="8"/>
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="65" y1="35" x2="465" y2="35"/><line x1="65" y1="75" x2="465" y2="75"/>
+          <line x1="65" y1="115" x2="465" y2="115"/><line x1="65" y1="155" x2="465" y2="155"/>
+          <line x1="145" y1="35" x2="145" y2="195"/><line x1="225" y1="35" x2="225" y2="195"/>
+          <line x1="305" y1="35" x2="305" y2="195"/><line x1="385" y1="35" x2="385" y2="195"/>
+        </g>
+        <!-- 1.5°C Paris line (0°C=195, 3°C=35 -> 53.33px/deg; 1.5°C = 115) -->
+        <line x1="65" y1="115" x2="465" y2="115" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="72" y="109" font-size="10" fill="#b45309" font-weight="700">巴黎協定 1.5°C 防線</text>
+        <line x1="65" y1="195" x2="475" y2="195" stroke="#0f172a" stroke-width="2"/>
+        <line x1="65" y1="195" x2="65" y2="22" stroke="#0f172a" stroke-width="2"/>
+        <text x="18" y="115" font-size="11" fill="#0f172a" transform="rotate(-90 18 115)" text-anchor="middle" font-weight="600">較工業化前升溫 (°C)</text>
+        <text x="265" y="232" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">年份（西元）</text>
+        <g font-size="10.5" fill="#475569" text-anchor="end">
+          <text x="58" y="39">+3.0</text><text x="58" y="79">+2.25</text><text x="58" y="119">+1.5</text><text x="58" y="159">+0.75</text><text x="58" y="198">0.0</text>
+        </g>
+        <g font-size="10.5" fill="#475569" text-anchor="middle">
+          <text x="65" y="211">2000</text><text x="145" y="211">2020</text><text x="225" y="211">2040</text><text x="305" y="211">2060</text><text x="385" y="211">2080</text><text x="465" y="211">2100</text>
+        </g>
+        <!-- High emission path: 2000(+0.8=152) -> 2025(+1.4=120) -> 2100(+2.8=46) -->
+        <polyline points="65,152 145,131 165,120 225,102 305,82 385,62 465,46" fill="none" stroke="#dc2626" stroke-width="3"/>
+        <text x="405" y="46" font-size="10" fill="#b91c1c" font-weight="700">基準高排 (+2.8°C)</text>
+        <!-- Limited overshoot + CDR path: 2025(+1.4=120) -> 2040 peak (+1.7=104) -> 2050 net-zero -> 2100 (+1.4=120) -->
+        <path d="M 165 120 Q 205 104, 225 104 Q 265 105, 305 112 T 465 120" fill="none" stroke="#0d9488" stroke-width="3.2"/>
+        <circle cx="225" cy="104" r="4" fill="#0d9488"/>
+        <text x="230" y="96" font-size="10" fill="#0f766e" font-weight="700">2040 過衝峰值 +1.7°C</text>
+        <text x="372" y="138" font-size="10" fill="#0f766e" font-weight="700">淨負排放碳移除 → 2100 降回 +1.4°C</text>
+      </svg>
+      <figcaption>圖 E5-G5：全球氣候「1.5°C 有限過衝（Overshoot）」結合淨負排放碳移除與基準高排升溫路徑對照圖</figcaption>
+    </figure>
   `
 });
